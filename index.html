@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hà Giang Tết 2027</title>
+<meta name="claude:search" content="Sổ tay chuyến đi Hà Giang 3 ngày 2 đêm cho nhóm 6 người dịp Tết Dương lịch, tối ưu cho điện thoại. Mở đầu bằng nút dẫn tới form điền thông tin cá nhân, sau đó là lịch trình từng ngày với giờ giấc, chi phí mỗi người, đồ cần mang và chính sách tour. Trang có ảnh phong cảnh cao nguyên đá, đèo Mã Pí Lèng, sông Nho Quế, giống một cuốn travel guide hay lịch trình nhóm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel: a group's pocket guide, warm but exact
+   IDEA the printed trip booklet a tour leader hands out: route strip, day pages, money page, checklist
+   PICTURE full-bleed Nho Quế canyon photo with the route of stops laid across it; each day opens on its own landscape photo
+   COLOUR deep jade karst #0e3b34 dominant, limestone white ground, Hmong-embroidery magenta #d81b60 accent, mustard #f2b705 support
+   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro text (full Vietnamese diacritics)
+   LAYOUT phone: hero photo, route, sticky section links, single column of day pages; laptop: same column capped at 760px, photos wider */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0b1714);--card:light-dark(#ffffff,#13241f);--ink:light-dark(#10211d,#e9efec);--mut:light-dark(#4f625c,#a3b5ae);--jade:light-dark(#0e3b34,#0e3b34);--jl:light-dark(#e3efe9,#1b332c);--line:light-dark(#dcded6,#24413a);--acc:light-dark(#c2185b,#ff5c93);--mus:#f2b705;--warn:light-dark(#fff3d6,#3a2f12);--warnI:light-dark(#7a5400,#ffd479);--ask:light-dark(#fde4ee,#3d1625);--askI:light-dark(#9c1048,#ff9cc0);--ok:light-dark(#dff3e7,#173a2a);--okI:light-dark(#11663d,#8be0b0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,6vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:800}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.hero{position:relative;min-height:min(92svh,760px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0e3b34}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,20,.15) 0%,rgba(6,24,20,.05) 35%,rgba(6,24,20,.88) 82%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:22px}
+.hero h1{font-size:clamp(40px,11vw,68px);font-weight:800}
+.hero .sub{font-size:17px;margin:10px 0 18px;opacity:.95}
+.cd{display:inline-flex;align-items:baseline;gap:8px;background:var(--mus);color:#1b1400;border-radius:999px;padding:6px 16px;font-weight:600}
+.cd b{font-size:22px;font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:18px;background:rgba(255,255,255,.25);border-radius:14px;overflow:hidden}
+.facts div{background:rgba(6,24,20,.55);padding:10px 12px;backdrop-filter:blur(4px)}
+.facts small{display:block;font-size:13px;opacity:.8}
+.facts strong{font-size:17px;white-space:nowrap}
+.route{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:4px;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.stop{flex:none;scroll-snap-align:start;position:relative;padding:14px 14px 0 0;font-size:13px;white-space:nowrap}
+.stop::before{content:"";position:absolute;top:4px;left:0;right:0;height:3px;background:var(--c)}
+.stop::after{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+.stop span{display:block;padding-top:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--jade);color:#fff}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+nav a.on{background:#fff;color:var(--jade)}
+section{padding:36px 0 8px}
+.lead{color:var(--mut);margin:-4px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.card .in{padding:16px}
+.day .ph{position:relative;aspect-ratio:16/9;background:var(--jl)}
+.day .ph img{width:100%;height:100%;object-fit:cover}
+.day .tag{position:absolute;left:12px;bottom:12px;background:var(--c);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:15px}
+.day h3{margin-bottom:4px}
+.day .route2{color:var(--mut);font-size:15px;margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
+.beds{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px}
+.beds span{color:var(--mut);font-size:15px;margin-right:4px}
+.beds b{font-variant-numeric:tabular-nums;border:2px solid var(--c);color:var(--ink);border-radius:8px;padding:4px 12px;font-size:17px}
+.form-card{border:2px solid var(--acc)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:6px 16px;margin:0 0 16px;padding-left:22px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:12px 18px}
+.cta:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.night{display:flex;gap:10px;align-items:center;background:var(--jl);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600}
+.night svg{flex:none}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;margin:2px 0;white-space:nowrap}
+.p-ask{background:var(--ask);color:var(--askI)}
+.p-warn{background:var(--warn);color:var(--warnI)}
+.p-ok{background:var(--ok);color:var(--okI)}
+.note{font-size:15px;margin-top:6px;color:var(--mut)}
+.big{font-size:clamp(34px,9vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.calc{display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--jl);padding:4px;border-radius:12px}
+.seg button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:9px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--jade);color:#fff}
+.seg button:focus-visible,nav a:focus-visible,.chk input:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.res{background:var(--jade);color:#fff;border-radius:14px;padding:16px}
+.res small{opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px;border-top:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+ul.dot{margin:0;padding-left:20px}
+ul.dot li{margin:4px 0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-top:1px solid var(--line)}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--jade)}
+.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.prog{height:8px;background:var(--jl);border-radius:9px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.wx{display:flex;align-items:flex-end;gap:16px}
+.wx .big{color:var(--jade)}
+:root[data-theme=dark] .wx .big{color:#8fd6c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wx .big{color:#8fd6c2}}
+.band{margin-top:28px;position:relative;color:#fff;background:#0e3b34}
+.band img{width:100%;height:260px;object-fit:cover;opacity:.75}
+.band p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:18px max(16px,5vw);font-weight:600;font-size:18px;background:linear-gradient(transparent,rgba(6,24,20,.85))}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut)}
+footer a{color:inherit}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack tr.tot{border-top:2px solid var(--ink)}}
+@media(min-width:900px){.day .ph{aspect-ratio:21/9}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/nhoque.jpg" alt="Sông Nho Quế xanh ngọc uốn giữa hẻm núi đá" width="1000" height="667">
+  <div class="wrap">
+    <h1>Hà Giang<br>Tết Dương lịch</h1>
+    <p class="sub">31/12/2026 – 03/01/2027 · tour 3N2Đ Truyền thống, Pai Adventure</p>
+    <span class="cd" id="cd">Còn <b>–</b> ngày lên xe</span>
+    <div class="facts">
+      <div><small>Nhóm</small><strong>6 người</strong></div>
+      <div><small>Tour</small><strong>3N2Đ</strong></div>
+      <div><small>Tổng trả Pai</small><strong>31,3 tr</strong></div>
+    </div>
+    <div class="route" id="route" aria-label="Lộ trình"></div>
+  </div>
+</header>
+
+<nav aria-label="Mục"><div class="wrap" id="nav">
+  <a href="#dien-form">Điền thông tin</a><a href="#lich-trinh">Lịch trình</a><a href="#chi-phi">Chi phí</a><a href="#mang-gi">Mang gì</a><a href="#thong-tin">Thông tin</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="dien-form">
+  <div class="card form-card"><div class="in">
+    <h2>Mỗi người điền thông tin trước</h2>
+    <p style="margin:0 0 12px">Cả 6 người điền một lần, mất khoảng 2 phút. Chuẩn bị sẵn căn cước để nhập đúng số.</p>
+    <ol class="fields">
+      <li>Họ và tên</li><li>Giới tính</li><li>Ngày tháng năm sinh</li><li>Tỉnh/thành phố (người Việt Nam)</li><li>Số điện thoại</li><li>Số căn cước công dân (12 số)</li>
+    </ol>
+    <a class="cta" href="https://forms.gle/eKQ8KWc1jWTfVGc19" target="_blank" rel="noopener">Mở form điền thông tin</a>
+    <p class="note">Form mở trên Google Forms, không cần đăng nhập. Nếu nút không mở được, copy link: <span style="overflow-wrap:anywhere">forms.gle/eKQ8KWc1jWTfVGc19</span></p>
+  </div></div>
+</section>
+
+<section id="lich-trinh">
+  <h2>Lịch trình</h2>
+
+  <article class="card day" style="--c:#5b6b8c">
+    <div class="ph"><img src="img/hero.jpg" alt="Núi đá Hà Giang lúc chạng vạng" loading="lazy" width="1000" height="667"><span class="tag">Tối thứ Năm 31/12</span></div>
+    <div class="in">
+      <h3>Xe đêm lên Hà Giang</h3>
+      <p class="route2">Hà Nội → TP Hà Giang</p>
+      <ol class="tl">
+        <li><time>23:15</time><div><strong>Đón tại 16 Trần Nhật Duật, Hà Nội</strong> <span class="pill p-ok">Đã chốt</span><div class="note" style="margin:2px 0 0">Xe cabin đơn của Pai, cho 4 người</div></div></li>
+        <li><time>Sáng</time><div><strong>Trả tại 135 Nguyễn Văn Linh, Hà Giang</strong><div class="note" style="margin:2px 0 0">Văn phòng Pai</div></div></li>
+      </ol>
+      <div class="beds" aria-label="Số giường">
+        <span>Giường của 4 người</span><b>AX5</b><b>AX6</b><b>BX4</b><b>BX5</b>
+      </div>
+      <ul class="dot">
+        <li>2 người tự đi xe khác lên TP Hà Giang.</li>
+        <li>Ăn tối trước khi lên xe: tự túc.</li>
+      </ul>
+      <div class="night"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3zM4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zm2-4h5v3H6z" fill="currentColor"/></svg>Ngủ dorm của Pai ở TP Hà Giang tới sáng</div>
+    </div>
+  </article>
+
+  <article class="card day" style="--c:#0e7c66">
+    <div class="ph"><img src="img/thamma.jpg" alt="Dốc Thẩm Mã uốn lượn giữa núi xanh" loading="lazy" width="1000" height="667"><span class="tag">Ngày 1 · Thứ Sáu 01/01</span></div>
+    <div class="in">
+      <h3>TP Hà Giang → Đồng Văn</h3>
+      <p class="route2">Bắc Sum · Quản Bạ · Thẩm Mã · Phố Cáo · Vua Mèo</p>
+      <ol class="tl" id="d1"></ol>
+      <div class="night"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3zM4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zm2-4h5v3H6z" fill="currentColor"/></svg>Đêm 1: khách sạn ở Đồng Văn</div>
+    </div>
+  </article>
+
+  <article class="card day" style="--c:#c2185b">
+    <div class="ph"><img src="img/mapileng.jpg" alt="Đường đèo Mã Pí Lèng men theo sườn núi" loading="lazy" width="1000" height="667"><span class="tag">Ngày 2 · Thứ Bảy 02/01</span></div>
+    <div class="in">
+      <h3>Đồng Văn → Lũng Cú → Mã Pí Lèng → Mèo Vạc</h3>
+      <p class="route2">Cột cờ Lũng Cú · Lô Lô Chải · thuyền sông Nho Quế</p>
+      <ol class="tl" id="d2"></ol>
+      <div class="night"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3zM4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zm2-4h5v3H6z" fill="currentColor"/></svg>Đêm 2: Mèo Vạc</div>
+      <p class="note"><span class="pill p-warn">Lưu ý</span> Phần bao gồm ghi khách sạn Mèo Vạc, nhưng lịch ngày 3 lại ghi "ăn sáng tại homestay". Cần hỏi Pai.</p>
+    </div>
+  </article>
+
+  <article class="card day" style="--c:#b07a00">
+    <div class="ph"><img src="img/meovac.jpg" alt="Thị trấn Mèo Vạc giữa thung lũng" loading="lazy" width="1000" height="563"><span class="tag">Ngày 3 · Chủ nhật 03/01</span></div>
+    <div class="in">
+      <h3>Mèo Vạc → TP Hà Giang</h3>
+      <p class="route2">Chợ phiên Mèo Vạc · cua chữ M · Mậu Duệ · Yên Minh · Lũng Hồ</p>
+      <ol class="tl" id="d3"></ol>
+      <div class="night"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a2 2 0 0 1-1 1.7V20h-2v-2H7v2H5v-2.3A2 2 0 0 1 4 16zm2-8v4h12V8z" fill="currentColor"/></svg>Xe về Hà Nội</div>
+      <ol class="tl" style="margin-top:8px">
+        <li><time>15:00</time><div><strong>Xe về từ 135 Nguyễn Văn Linh, Hà Giang</strong> <span class="pill p-ok">Đã chốt</span><div class="note" style="margin:2px 0 0">Xe cabin đơn của Pai, cho 4 người</div></div></li>
+      </ol>
+      <p class="note"><span class="pill p-warn">Lưu ý</span> Lịch tour ghi 16:00 mới về tới TP Hà Giang, muộn hơn giờ xe chạy. Cần hỏi Pai cho đoàn về sớm hơn, hoặc bỏ bớt điểm dừng chiều 03/01.</p>
+      <p class="note">Bữa tối 03/01 tự túc.</p>
+    </div>
+  </article>
+
+  <details>
+    <summary>Những điểm không có trong lịch Pai</summary>
+    <ul class="dot">
+      <li>Cây cô đơn</li>
+      <li>Nhà của Pao: có trong phần giới thiệu tour nhưng không có trong lịch từng ngày</li>
+      <li>Cột mốc Km0: lịch không nêu</li>
+      <li>Cà phê Mã Pí Lèng Panorama, bãi đá Mặt Trăng</li>
+    </ul>
+  </details>
+</section>
+
+<section id="chi-phi">
+  <h2>Mỗi người trả bao nhiêu</h2>
+  <p class="lead">Pai xác nhận tổng <strong>31.300.000đ</strong> ngày 08/12, đã miễn phụ thu lễ và phụ thu phòng 1 người.</p>
+  <div class="card"><div class="in calc">
+    <div>
+      <div class="note" style="margin:0 0 6px">Đi xe máy thế nào?</div>
+      <div class="seg" id="sRide"><button type="button" data-v="0" aria-pressed="false">Tự lái</button><button type="button" data-v="1" aria-pressed="true">Đi xế</button></div>
+    </div>
+    <div>
+      <div class="note" style="margin:0 0 6px">Lên Hà Giang bằng gì?</div>
+      <div class="seg" id="sBus"><button type="button" data-v="1" aria-pressed="true">Xe cabin Pai</button><button type="button" data-v="0" aria-pressed="false">Tự đi xe</button></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <small>Bạn trả cho Pai</small>
+      <div class="big" id="amt">5.750.000đ</div>
+      <small id="amtNote">Tour 5.050.000đ + xe cabin 700.000đ</small>
+    </div>
+  </div></div>
+
+  <div class="card"><div class="in">
+    <h3 style="margin-bottom:8px">Tổng cả nhóm</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Khoản</th><th>Cách tính</th><th class="n">Thành tiền</th></tr></thead>
+      <tbody>
+        <tr><td>Tour tự lái</td><td>4.150.000đ × 2 người</td><td class="n">8.300.000đ</td></tr>
+        <tr><td>Tour có xế</td><td>5.050.000đ × 4 người</td><td class="n">20.200.000đ</td></tr>
+        <tr><td>Xe cabin khứ hồi</td><td>700.000đ × 4 người</td><td class="n">2.800.000đ</td></tr>
+        <tr><td>Phụ thu lễ</td><td>Miễn cho nhóm 6</td><td class="n">0đ</td></tr>
+        <tr><td>Phụ thu phòng 1 người</td><td>Miễn cho nhóm 6</td><td class="n">0đ</td></tr>
+        <tr class="tot"><td>Tổng</td><td></td><td class="n">31.300.000đ</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Tour có xế = 4.150.000đ + xế 900.000đ. Tổng nhóm luôn là 31,3 triệu dù ai tự đi xe, vì Pai tính đúng 4 vé cabin. Nếu không được miễn, phải trả thêm 2.600.000đ (lễ 1.800.000đ + phòng đơn 800.000đ).</p>
+  </div></div>
+
+  <div class="grid2">
+    <div class="card"><div class="in">
+      <h3 style="margin-bottom:8px">Xe máy và phòng</h3>
+      <ul class="dot">
+        <li>1 xe tự lái chở 2 người</li>
+        <li>4 người đi xế (Easy Rider)</li>
+        <li>Phòng đôi: 1 nam, 1 nữ</li>
+        <li>Phòng 3 nữ</li>
+        <li>Phòng 1 nam</li>
+      </ul>
+    </div></div>
+    <div class="card"><div class="in">
+      <h3 style="margin-bottom:8px">Tự dự trù thêm</h3>
+      <ul class="dot">
+        <li>Vé xe Hà Nội ⇄ Hà Giang của 2 bạn tự đi</li>
+        <li>Bữa tối 31/12 và tối 03/01</li>
+        <li>Tip trưởng đoàn và xế, tùy tâm</li>
+        <li>Đồ uống, cà phê, quà; nên mang tiền mặt</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <details>
+    <summary>Tour đã gồm những gì</summary>
+    <ul class="dot">
+      <li>Xe máy và xăng</li>
+      <li>1 đêm dorm ở TP Hà Giang trước tour</li>
+      <li>Phòng riêng khép kín 2–3 người: 1 đêm Đồng Văn, 1 đêm Mèo Vạc</li>
+      <li>Trưởng đoàn bản địa</li>
+      <li>3 bữa sáng, 3 bữa trưa, 2 bữa tối (tối 01/01: lẩu gà đen)</li>
+      <li>Nước 2 chai/người/ngày</li>
+      <li>Vé tham quan, vé thuyền sông Nho Quế, vé gửi xe</li>
+      <li>Bảo hiểm tai nạn tối đa 120.000.000đ/vụ</li>
+      <li>Thuốc y tế, mũ bảo hiểm, đồ bảo hộ, áo mưa, ủng, quà tặng</li>
+      <li>Xe cabin khứ hồi cho 4 người (đã mua thêm)</li>
+    </ul>
+  </details>
+</section>
+
+<section id="mang-gi">
+  <h2>Mang gì</h2>
+  <div class="card"><div class="in">
+    <div class="wx"><div class="big">5–15°C</div><div class="note" style="margin:0">Đồng Văn, Lũng Cú, Mèo Vạc có thể dưới 5°C, rét đậm có lúc dưới 0°C.</div></div>
+    <p class="note">Ít mưa, nhưng sương mù dày khoảng 6–9h sáng và sau 16h trên dốc Bắc Sum, đèo Mã Pí Lèng.</p>
+  </div></div>
+  <div class="card"><div class="in">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3>Danh sách của bạn</h3><span class="note" id="pc" style="margin:0;white-space:nowrap"></span></div>
+    <div class="prog"><i id="pb" style="width:0"></i></div>
+    <p class="note" style="margin-top:0">Tích ô để đánh dấu đã chuẩn bị. Chỉ lưu trên máy của bạn.</p>
+    <ul class="chk" id="chk"></ul>
+    <p class="note">Pai đã có sẵn: mũ bảo hiểm, đồ bảo hộ, áo mưa, ủng, thuốc y tế.</p>
+  </div></div>
+</section>
+
+<section id="thong-tin">
+  <h2>An toàn và chính sách</h2>
+  <div class="card"><div class="in">
+    <h3 style="margin-bottom:8px">Xe tự lái chở 2 người</h3>
+    <p style="margin:0">Đây là phần rủi ro nhất của chuyến đi: đèo dốc, sương mù, lạnh. Người lái phải có bằng A1 và mang bản gốc. Chưa rõ bảo hiểm có áp dụng cho người ngồi sau không.</p>
+    <p class="note">Từ 04/2026 Tuyên Quang siết tour xe máy: đơn vị phải có giấy phép lữ hành và hợp đồng ghi rõ lái xe, phương tiện, trách nhiệm. Pai có giấy phép lữ hành quốc tế.</p>
+  </div></div>
+
+  <div class="card"><div class="in">
+    <h3 style="margin-bottom:8px">Nếu nhóm hủy tour</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Hủy trước khởi hành</th><th class="n">Phí hủy</th></tr></thead>
+      <tbody>
+        <tr><td>Hơn 15 ngày</td><td class="n">20%</td></tr>
+        <tr><td>8–14 ngày</td><td class="n">50%</td></tr>
+        <tr><td>4–7 ngày</td><td class="n">75%</td></tr>
+        <tr><td>Trong 3 ngày hoặc không đến</td><td class="n">100%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><span class="pill p-warn">Lưu ý</span> Trang tour ghi "không tính ngày lễ, thứ Bảy, Chủ nhật". Chưa rõ là đếm theo ngày làm việc hay không áp dụng cho tour dịp lễ. Tiền hoàn trả trong 7–14 ngày làm việc; chi phí đã trả nhà cung cấp có thể bị trừ.</p>
+    <p class="note">Pai hủy: hoàn 100% hoặc chuyển tour tương đương. Đổi ngày, đổi người: báo trước ít nhất 7 ngày. Cọc: <span class="pill p-ask">chưa rõ số tiền và hạn</span></p>
+  </div></div>
+
+  <div class="card"><div class="in">
+    <h3 style="margin-bottom:8px">Pai Adventure</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Mục</th><th>Thông tin</th></tr></thead>
+      <tbody>
+        <tr><td>Pháp nhân</td><td>Công ty TNHH Pai Adventure, MST 5100497095</td></tr>
+        <tr><td>Giấy phép</td><td>Lữ hành quốc tế 02-018/2024, cấp 06/01/2024</td></tr>
+        <tr><td>Đánh giá</td><td>TripAdvisor 5.0 / 48 đánh giá</td></tr>
+        <tr><td>Hotline, Zalo</td><td><span style="white-space:nowrap">0855 306 111</span></td></tr>
+        <tr><td>Email</td><td style="overflow-wrap:anywhere">contact.paiadventure@gmail.com</td></tr>
+        <tr><td>Địa chỉ</td><td>135 Nguyễn Văn Linh, phường Hà Giang 2, Tuyên Quang</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><span class="pill p-warn">Lưu ý</span> Các nguồn ghi 3 địa chỉ khác nhau (135 Nguyễn Văn Linh, 21 Phạm Hồng Cao, 148B đường 20/8). Dùng hotline trên website và hỏi rõ điểm tập trung sáng 01/01.</p>
+    <p class="note"><a href="https://paiadventure.vn/booking/tour-ha-giang-3n2d/">Trang tour</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g1544599-d26827834-Reviews-Pai_Adventure-Ha_Giang_Ha_Giang_Province.html">TripAdvisor</a> · <a href="https://www.quanlyluhanh.vn/search/519">Tra giấy phép</a></p>
+  </div></div>
+
+  <details>
+    <summary>Vì sao chọn Pai (so với 5 bên khác)</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Bên</th><th class="n">Tổng nhóm</th></tr></thead>
+      <tbody>
+        <tr><td>32 Adventure <span class="note">chưa gồm phụ thu lễ</span></td><td class="n">≈ 28,4 tr</td></tr>
+        <tr><td><strong>Pai Adventure</strong> <span class="pill p-ok">đã xác nhận</span></td><td class="n"><strong>31,3 tr</strong></td></tr>
+        <tr><td>Lu Travel <span class="note">chưa gồm phòng đơn</span></td><td class="n">≈ 32,2 tr</td></tr>
+        <tr><td>Đi Muôn Nơi</td><td class="n">≈ 32,2 tr</td></tr>
+        <tr><td>Yenventure</td><td class="n">≈ 35,2 tr</td></tr>
+        <tr><td>NextGen</td><td class="n">≈ 35,2–36,4 tr</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Pai: giá đã chốt, miễn phụ thu, giấy phép quốc tế, đánh giá độc lập tốt nhất, bảo hiểm 120 triệu/vụ, hoàn hủy theo tỷ lệ, gồm xăng. Đánh đổi: không có Cây cô đơn và nhà Pao, ngủ khách sạn thị trấn thay vì ở bản.</p>
+  </details>
+</section>
+</main>
+
+<div class="band"><img src="img/loop.jpg" alt="Ruộng bậc thang và núi trên cung đường Hà Giang" loading="lazy" width="1000" height="667"><p>Hẹn gặp cả nhóm trên cao nguyên đá.</p></div>
+
+<footer><div class="wrap">
+  <p>Cập nhật 08/12/2026 từ báo giá, xác nhận của Pai và trang tour paiadventure.vn.</p>
+  <p id="cr"></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const stops=[["TP Hà Giang","#5b6b8c"],["Quản Bạ","#0e7c66"],["Thẩm Mã","#0e7c66"],["Vua Mèo","#0e7c66"],["Đồng Văn","#0e7c66"],["Lũng Cú","#c2185b"],["Mã Pí Lèng","#c2185b"],["Nho Quế","#c2185b"],["Mèo Vạc","#c2185b"],["Cua chữ M","#b07a00"],["Yên Minh","#b07a00"],["TP Hà Giang","#b07a00"]];
+$('route').innerHTML=stops.map(([n,c])=>`<div class="stop" style="--c:${c}"><span>${n}</span></div>`).join('');
+
+const days={
+ d1:[["07:30","Đón tại văn phòng tour hoặc điểm khác trong thành phố, ăn sáng, xuất phát"],["08:30","Chụp ảnh dốc Bắc Sum, Cổng trời Quản Bạ, Núi Đôi Cô Tiên"],["11:00","Dốc Thẩm Mã"],["11:30","Ăn trưa ở Phố Cáo"],["13:00","Dinh thự họ Vương (Vua Mèo)"],["16:30","Nhận phòng Đồng Văn, ăn tối lẩu gà đen, dạo phố cổ, lửa trại"]],
+ d2:[["07:00",'Ăn sáng, chợ phiên buổi sáng <span class="pill p-warn">Lưu ý</span><div class="note">Chợ phiên Đồng Văn họp sáng Chủ nhật, mà 02/01 là thứ Bảy.</div>'],["08:30","Cột cờ Lũng Cú"],["09:30","Điểm cực Bắc (tọa độ)"],["10:00","Làng Lô Lô Chải"],["12:00","Ăn trưa ở Đồng Văn"],["13:30","Đèo Mã Pí Lèng"],["14:30","Đi thuyền sông Nho Quế qua Hẻm Tu Sản"],["17:30","Nhận phòng ở Mèo Vạc, ăn tối"]],
+ d3:[["07:00","Ăn sáng, đi chợ phiên Mèo Vạc (họp Chủ nhật, đúng ngày nhóm ở đây)"],["08:00","Chạy về qua Mậu Duệ, dừng ở cua chữ M"],["11:30","Ăn trưa ở Mậu Duệ – Yên Minh"],["13:00","Đồn Lũng Hồ, thung lũng Đường Thượng"],["16:00",'Về TP Hà Giang, nghỉ và tắm rửa ở văn phòng <span class="pill p-warn">Lưu ý</span><div class="note">Xe về Hà Nội chạy lúc 15:00, cần về sớm hơn giờ này.</div>']]
+};
+for(const k in days)$(k).innerHTML=days[k].map(([t,a])=>`<li><time>${t}</time><div>${a}</div></li>`).join('');
+
+/* countdown to 31/12/2026, local date */
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dep=new Date(2026,11,31),end=new Date(2027,0,3);
+const dd=Math.round((dep-t0)/864e5);
+$('cd').innerHTML=dd>0?`Còn <b>${dd}</b> ngày lên xe`:(t0<=end?'<b>Đang đi!</b>':'Chuyến đi đã xong');
+
+/* price calc */
+const st={ride:1,bus:1};
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+function calc(){
+ const tour=st.ride?5050000:4150000,bus=st.bus?700000:0;
+ $('amt').textContent=fmt(tour+bus);
+ $('amtNote').textContent=`Tour ${fmt(tour)}`+(st.bus?` + xe cabin ${fmt(bus)}`:' · vé xe tự lo')+(st.ride?' (đã gồm xế 900.000đ)':'');
+}
+for(const [id,key] of [['sRide','ride'],['sBus','bus']]){
+ const g=$(id);
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=+b.dataset.v;for(const x of g.children)x.setAttribute('aria-pressed',x===b);calc();});
+}
+calc();
+
+/* checklists, saved per viewer */
+let saved={};try{saved=JSON.parse(localStorage.getItem('hg27')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hg27',JSON.stringify(saved))}catch(e){}};
+const pack=[["cccd","CCCD bản gốc"],["a1","Bằng lái A1 bản gốc (người lái xe tự lái)"],["cash","Tiền mặt"],["nhiet","Áo giữ nhiệt"],["khoac","Áo khoác nhiều lớp"],["gang","Găng tay"],["khan","Khăn quàng"],["mulen","Mũ len hoặc mũ trùm dưới mũ bảo hiểm"],["tat","Tất dày"],["giay","Giày thể thao bám tốt"],["balo","Balo"],["sac","Sạc dự phòng, đồ điện tử"],["kem","Kem chống nắng, chống côn trùng"],["snack","Đồ ăn nhẹ"]];
+const render=(el,list)=>{el.innerHTML=list.map(([id,txt,def])=>{const on=saved[id]??!!def;return `<li><label><input type="checkbox" id="c-${id}" data-id="${id}" ${on?'checked':''}><span>${esc(txt)}</span></label></li>`}).join('')};
+render($('chk'),pack);
+const prog=()=>{const n=pack.filter(([id])=>saved[id]).length;$('pc').textContent=`${n}/${pack.length}`;$('pb').style.width=(n/pack.length*100)+'%'};
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&i.dataset.id){saved[i.dataset.id]=i.checked;save();prog()}});
+prog();
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+
+/* photo credits */
+const cr=[["Sông Nho Quế","NKSTTSSHNVN","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg"],["Núi Mã Pí Lèng","Hoach Le Dinh","CC0","https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng_Pass,_Vietnam.jpg"],["Dốc Thẩm Mã","NKSTTSSHNVN","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tham_Ma_pass_-_Dong_Van.jpg"],["Đèo Mã Pí Lèng","Khánh Hmoong","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg"],["Thị trấn Mèo Vạc","Khoitran1957","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_tr%E1%BA%A5n_M%C3%A8o_V%E1%BA%A1c.jpg"],["Ruộng bậc thang","miketnorton","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ha_Giang_Loop,_Northern_Vietnam.jpg"]];
+$('cr').innerHTML='Ảnh từ Wikimedia Commons: '+cr.map(([n,a,l,u])=>`<a href="${u}">${n}</a> (${a}, ${l})`).join(' · ');
+}
+</script>
+</body>
+</html>
