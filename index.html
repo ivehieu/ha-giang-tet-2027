@@ -36,7 +36,7 @@ h3{font-size:19px;font-weight:800}
 .cd{display:inline-flex;align-items:baseline;gap:8px;background:var(--mus);color:#1b1400;border-radius:999px;padding:6px 16px;font-weight:600}
 .cd b{font-size:22px;font-weight:800}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:18px;background:rgba(255,255,255,.25);border-radius:14px;overflow:hidden}
-.facts div{background:rgba(6,24,20,.55);padding:10px 12px;backdrop-filter:blur(4px)}
+.facts div{background:rgba(6,24,20,.72);padding:10px 12px}
 .facts small{display:block;font-size:13px;opacity:.8}
 .facts strong{font-size:17px;white-space:nowrap}
 .route{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:4px;scrollbar-width:none}
@@ -45,7 +45,7 @@ h3{font-size:19px;font-weight:800}
 .stop::before{content:"";position:absolute;top:4px;left:0;right:0;height:3px;background:var(--c)}
 .stop::after{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--c)}
 .stop span{display:block;padding-top:2px}
-nav{position:sticky;top:0;z-index:5;background:var(--jade);color:#fff}
+nav{position:sticky;top:0;z-index:5;transform:translateZ(0);background:var(--jade);color:#fff}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
 nav .wrap::-webkit-scrollbar{display:none}
 nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
@@ -114,14 +114,13 @@ footer a{color:inherit}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack tr.tot{border-top:2px solid var(--ink)}}
 @media(min-width:900px){.day .ph{aspect-ratio:21/9}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}html{scroll-behavior:auto}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <header class="hero">
-  <img src="img/nhoque.jpg" alt="Sông Nho Quế xanh ngọc uốn giữa hẻm núi đá" width="1000" height="667">
+  <img src="img/nhoque.jpg" alt="Sông Nho Quế xanh ngọc uốn giữa hẻm núi đá" fetchpriority="high" width="1000" height="667">
   <div class="wrap">
     <h1>Hà Giang<br>Tết Dương lịch</h1>
     <p class="sub">31/12/2026 – 03/01/2027 · tour 3N2Đ Truyền thống, Pai Adventure</p>
@@ -157,7 +156,7 @@ footer a{color:inherit}
   <h2>Lịch trình</h2>
 
   <article class="card day" style="--c:#5b6b8c">
-    <div class="ph"><img src="img/hero.jpg" alt="Núi đá Hà Giang lúc chạng vạng" loading="lazy" width="1000" height="667"><span class="tag">Tối thứ Năm 31/12</span></div>
+    <div class="ph"><img src="img/hero.jpg" alt="Núi đá Hà Giang lúc chạng vạng" loading="lazy" decoding="async" width="1000" height="667"><span class="tag">Tối thứ Năm 31/12</span></div>
     <div class="in">
       <h3>Xe đêm lên Hà Giang</h3>
       <p class="route2">Hà Nội → TP Hà Giang</p>
@@ -177,7 +176,7 @@ footer a{color:inherit}
   </article>
 
   <article class="card day" style="--c:#0e7c66">
-    <div class="ph"><img src="img/thamma.jpg" alt="Dốc Thẩm Mã uốn lượn giữa núi xanh" loading="lazy" width="1000" height="667"><span class="tag">Ngày 1 · Thứ Sáu 01/01</span></div>
+    <div class="ph"><img src="img/thamma.jpg" alt="Dốc Thẩm Mã uốn lượn giữa núi xanh" loading="lazy" decoding="async" width="1000" height="667"><span class="tag">Ngày 1 · Thứ Sáu 01/01</span></div>
     <div class="in">
       <h3>TP Hà Giang → Đồng Văn</h3>
       <p class="route2">Bắc Sum · Quản Bạ · Thẩm Mã · Phố Cáo · Vua Mèo</p>
@@ -187,7 +186,7 @@ footer a{color:inherit}
   </article>
 
   <article class="card day" style="--c:#c2185b">
-    <div class="ph"><img src="img/mapileng.jpg" alt="Đường đèo Mã Pí Lèng men theo sườn núi" loading="lazy" width="1000" height="667"><span class="tag">Ngày 2 · Thứ Bảy 02/01</span></div>
+    <div class="ph"><img src="img/mapileng.jpg" alt="Đường đèo Mã Pí Lèng men theo sườn núi" loading="lazy" decoding="async" width="1000" height="667"><span class="tag">Ngày 2 · Thứ Bảy 02/01</span></div>
     <div class="in">
       <h3>Đồng Văn → Lũng Cú → Mã Pí Lèng → Mèo Vạc</h3>
       <p class="route2">Cột cờ Lũng Cú · Lô Lô Chải · thuyền sông Nho Quế</p>
@@ -198,7 +197,7 @@ footer a{color:inherit}
   </article>
 
   <article class="card day" style="--c:#b07a00">
-    <div class="ph"><img src="img/meovac.jpg" alt="Thị trấn Mèo Vạc giữa thung lũng" loading="lazy" width="1000" height="563"><span class="tag">Ngày 3 · Chủ nhật 03/01</span></div>
+    <div class="ph"><img src="img/meovac.jpg" alt="Thị trấn Mèo Vạc giữa thung lũng" loading="lazy" decoding="async" width="1000" height="563"><span class="tag">Ngày 3 · Chủ nhật 03/01</span></div>
     <div class="in">
       <h3>Mèo Vạc → TP Hà Giang</h3>
       <p class="route2">Chợ phiên Mèo Vạc · cua chữ M · Mậu Duệ · Yên Minh · Lũng Hồ</p>
@@ -370,7 +369,7 @@ footer a{color:inherit}
 </section>
 </main>
 
-<div class="band"><img src="img/loop.jpg" alt="Ruộng bậc thang và núi trên cung đường Hà Giang" loading="lazy" width="1000" height="667"><p>Hẹn gặp cả nhóm trên cao nguyên đá.</p></div>
+<div class="band"><img src="img/loop.jpg" alt="Ruộng bậc thang và núi trên cung đường Hà Giang" loading="lazy" decoding="async" width="1000" height="667"><p>Hẹn gặp cả nhóm trên cao nguyên đá.</p></div>
 
 <footer><div class="wrap">
   <p>Cập nhật 08/12/2026 từ báo giá, xác nhận của Pai và trang tour paiadventure.vn.</p>
@@ -422,8 +421,10 @@ document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&i.dataset.
 prog();
 
 /* nav highlight */
+for(const a of document.querySelectorAll('nav a'))a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))});
 const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}},{rootMargin:'-40% 0px -55% 0px'});
+const navBox=$('nav');let cur='';
+const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting||en.target.id===cur)continue;cur=en.target.id;requestAnimationFrame(()=>{for(const a of links){const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on){const l=a.offsetLeft-16,r=a.offsetLeft+a.offsetWidth+16;if(l<navBox.scrollLeft||r>navBox.scrollLeft+navBox.clientWidth)navBox.scrollLeft=l}}})}},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('main section').forEach(s=>io.observe(s));
 
 /* photo credits */
