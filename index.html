@@ -102,6 +102,9 @@ button.cta{border:0;width:100%;cursor:pointer;font-family:inherit}
 .xlist .meta{font-size:13px;color:var(--mut)}
 .xlist .del{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--mut);cursor:pointer;padding:4px 0;min-height:32px;justify-self:end}
 .xlist .del.arm{color:var(--askI)}
+.xlist .fixed{background:var(--jl);margin:0 -16px;padding:11px 16px}
+.paid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:15px}
+.paid b{white-space:nowrap}
 .xlist .empty{display:block;color:var(--mut);border:0}
 .night{display:flex;gap:10px;align-items:center;background:var(--jl);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600}
 .night svg{flex:none}
@@ -273,6 +276,7 @@ footer a{color:inherit}
       <small>Bạn trả cho Pai</small>
       <div class="big" id="amt">5.750.000đ</div>
       <small id="amtNote">Tour 5.050.000đ + xe Sao Mai 700.000đ</small>
+      <div class="paid"><span>Đã cọc <b>1.000.000đ</b></span><span>Còn phải trả <b id="amtLeft">4.750.000đ</b></span></div>
     </div>
   </div></div>
 
@@ -287,6 +291,8 @@ footer a{color:inherit}
         <tr><td>Phụ thu lễ</td><td>Miễn cho nhóm 6</td><td class="n">0đ</td></tr>
         <tr><td>Phụ thu phòng 1 người</td><td>Miễn cho nhóm 6</td><td class="n">0đ</td></tr>
         <tr class="tot"><td>Tổng</td><td></td><td class="n">31.300.000đ</td></tr>
+        <tr><td>Đã cọc</td><td>1.000.000đ × 6 người</td><td class="n">−6.000.000đ</td></tr>
+        <tr class="tot"><td>Còn phải trả Pai</td><td></td><td class="n">25.300.000đ</td></tr>
       </tbody>
     </table></div>
     <p class="note">Tour có xế = 4.150.000đ + xế 900.000đ. Tổng nhóm luôn là 31,3 triệu dù ai tự đi xe, vì Pai tính đúng 4 vé xe. Nếu không được miễn, phải trả thêm 2.600.000đ (lễ 1.800.000đ + phòng đơn 800.000đ).</p>
@@ -467,6 +473,7 @@ const fmt=n=>n.toLocaleString('vi-VN')+'đ';
 function calc(){
  const tour=st.ride?5050000:4150000,bus=st.bus?700000:0;
  $('amt').textContent=fmt(tour+bus);
+ $('amtLeft').textContent=fmt(tour+bus-1000000);
  $('amtNote').textContent=`Tour ${fmt(tour)}`+(st.bus?` + xe Sao Mai ${fmt(bus)}`:' · vé xe tự lo')+(st.ride?' (đã gồm xế 900.000đ)':'');
 }
 for(const [id,key] of [['sRide','ride'],['sBus','bus']]){
@@ -506,6 +513,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
 const LS='hg27-thucchi',ME='hg27-me';
 let items=[],busy=false,me='';
+const DEP=1000000; /* tiền cọc tour Pai: mỗi người đã tự trả */
 try{me=localStorage.getItem(ME)||''}catch(e){}
 const remote=!!API&&/^https:\/\/script\.google\.com\//.test(API);
 
@@ -531,7 +539,7 @@ function shares(it){
 }
 function compute(){
   const paid={},owe={};MEM.forEach(n=>{paid[n]=0;owe[n]=0});
-  let total=0;
+  let total=DEP*MEM.length;MEM.forEach(n=>{paid[n]+=DEP;owe[n]+=DEP});
   for(const it of items){if(!MEM.includes(it.by))continue;total+=it.amt;paid[it.by]+=it.amt;const sh=shares(it);for(const n in sh)owe[n]+=sh[n];}
   return {paid,owe,total};
 }
@@ -547,16 +555,17 @@ function settle(bal){
 
 function render(){
   const {paid,owe,total}=compute();
-  $('xTotal').textContent=items.length?`Tổng ${vnd(total)} · ${items.length} khoản`:'';
+  $('xTotal').textContent=`Tổng ${vnd(total)}`;
   const bal={};MEM.forEach(n=>bal[n]=paid[n]-owe[n]);
   $('bal').innerHTML=MEM.map(n=>{const b=bal[n],cls=b>0.5?'pos':b<-0.5?'neg':'';return `<div><b>${esc(n)}</b><strong class="${cls}">${b>0.5?'+':''}${vnd(b)}</strong><small>Đã trả ${vnd(paid[n])}</small><small>Phần mình ${vnd(owe[n])}</small></div>`}).join('');
   const st=settle(bal);
   $('settle').innerHTML=st.length?`<h3 style="margin:16px 0 0;font-size:17px">Cách trả gọn nhất</h3><ul class="settle">${st.map(([a,b,x])=>`<li><span>${esc(a)} trả ${esc(b)}</span><span>${vnd(x)}</span></li>`).join('')}</ul>`:'';
   const list=[...items].sort((a,b)=>b.t-a.t);
-  $('xList').innerHTML=list.length?list.map(it=>{
+  const depRow=`<li class="fixed"><div><div>Tiền cọc tour Pai <span class="pill p-ok">Đã trả</span></div><div class="meta">Mỗi người tự trả ${vnd(DEP)} cho phần của mình</div></div><span class="amt">${vnd(DEP*MEM.length)}</span></li>`;
+  $('xList').innerHTML=(list.length?'':'<li class="empty">Chưa có khoản chi chung nào. Ghi khoản đầu tiên ở trên.</li>')+list.map(it=>{
     const to=it.to.length===MEM.length?'cả nhóm':it.to.join(', ');
     const d=it.t?new Date(it.t):null;const when=d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:'';
-    return `<li><div><div>${esc(it.what)}</div><div class="meta">${esc(it.by)} trả · chia ${esc(to)}${it.to.length>1?` (${vnd(it.amt/it.to.length)}/người)`:''}${when?' · '+when:''}</div></div><div style="display:grid;justify-items:end"><span class="amt">${vnd(it.amt)}</span><button type="button" class="del" data-id="${esc(it.id)}">Xoá</button></div></li>`}).join(''):'<li class="empty">Chưa có khoản nào. Ghi khoản đầu tiên ở trên.</li>';
+    return `<li><div><div>${esc(it.what)}</div><div class="meta">${esc(it.by)} trả · chia ${esc(to)}${it.to.length>1?` (${vnd(it.amt/it.to.length)}/người)`:''}${when?' · '+when:''}</div></div><div style="display:grid;justify-items:end"><span class="amt">${vnd(it.amt)}</span><button type="button" class="del" data-id="${esc(it.id)}">Xoá</button></div></li>`}).join('')+depRow;
 }
 
 function syncMsg(t,local){const el=$('sync');el.textContent=t;el.classList.toggle('local',!!local)}
