@@ -506,7 +506,7 @@ $('cr').innerHTML='Ảnh từ Wikimedia Commons: '+cr.map(([n,a,l,u])=>`<a href=
 
 /* ===== Thực chi ===== */
 {
-const API='';            /* URL ứng dụng web Apps Script (…/exec). Để trống: chỉ lưu trên máy này. */
+const API='https://script.google.com/macros/s/AKfycbybQP_j4MaBlJVpyCiLGren3tosKuhzM0H69hUtIdchbOiWZczw8aW9NEu537g1Wz96bA/exec';            /* URL ứng dụng web Apps Script (…/exec). Để trống: chỉ lưu trên máy này. */
 const MEM=['Hiếu','Hiền','Tuệ Anh','Tú Anh','Thảo','Dương'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -584,7 +584,7 @@ async function load(){
   syncMsg('Đang tải…');
   const timer=setTimeout(()=>syncMsg('Mạng chậm, vẫn đang tải…'),10000);
   try{await call();clearTimeout(timer);render();syncMsg('Đã đồng bộ với cả nhóm lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))}
-  catch(e){clearTimeout(timer);syncMsg('Không tải được dữ liệu nhóm. Kiểm tra mạng rồi bấm Tải lại.',true)}
+  catch(e){clearTimeout(timer);syncMsg(location.hostname.endsWith('github.io')?'Không tải được dữ liệu nhóm. Kiểm tra mạng rồi bấm Tải lại.':'Bản này không đồng bộ được. Mở link ivehieu.github.io/ha-giang-tet-2027 để ghi chi tiêu chung.',true)}
 }
 
 /* form */
