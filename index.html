@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hà Giang Tết 2027</title>
-<meta name="claude:search" content="Sổ tay chuyến đi Hà Giang 3 ngày 2 đêm cho nhóm 6 người dịp Tết Dương lịch, tối ưu cho điện thoại. Mở đầu bằng nút dẫn tới form điền thông tin cá nhân, sau đó là lịch trình từng ngày với giờ giấc, chi phí mỗi người, đồ cần mang và chính sách tour. Trang có ảnh phong cảnh cao nguyên đá, đèo Mã Pí Lèng, sông Nho Quế, giống một cuốn travel guide hay lịch trình nhóm.">
+<meta name="claude:search" content="Sổ tay chuyến đi Hà Giang 3 ngày 2 đêm cho nhóm 6 người dịp Tết Dương lịch, tối ưu cho điện thoại. Mở đầu bằng nút dẫn tới form điền thông tin cá nhân, sau đó là lịch trình từng ngày với giờ giấc, chi phí mỗi người, sổ thực chi để ghi khoản đã trả và tính ai nợ ai, đồ cần mang và chính sách tour. Trang có ảnh phong cảnh cao nguyên đá, đèo Mã Pí Lèng, sông Nho Quế, giống một cuốn travel guide hay lịch trình nhóm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -69,6 +69,40 @@ section{padding:36px 0 8px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:6px 16px;margin:0 0 16px;padding-left:22px}
 .cta{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:12px 18px}
 .cta:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.sync{font-size:13px;color:var(--mut);margin:-8px 0 14px}
+.sync.local{color:var(--warnI);background:var(--warn);border-radius:8px;padding:8px 10px;margin-top:0}
+.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.bal div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bal b{display:block;font-size:16px}
+.bal strong{display:block;font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bal small{display:block;font-size:13px;color:var(--mut);white-space:nowrap}
+.pos{color:var(--okI)}
+.neg{color:var(--askI)}
+.settle{list-style:none;margin:8px 0 0;padding:0}
+.settle li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.settle li span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xform{display:grid;gap:14px}
+.fld{display:grid;gap:6px}
+.fld>span{font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.fld input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+.fld input:focus-visible{outline:3px solid var(--mus);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.chips button[aria-checked=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+.chips button:focus-visible,.lnk:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.lnk{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--acc);cursor:pointer;padding:6px 0;min-height:32px}
+.err{margin:0;color:var(--askI);font-size:14px;min-height:0}
+.err:empty{display:none}
+.cta[disabled]{opacity:.6}
+button.cta{border:0;width:100%;cursor:pointer;font-family:inherit}
+.xlist{list-style:none;margin:0;padding:0}
+.xlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.xlist .amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.xlist .meta{font-size:13px;color:var(--mut)}
+.xlist .del{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--mut);cursor:pointer;padding:4px 0;min-height:32px;justify-self:end}
+.xlist .del.arm{color:var(--askI)}
+.xlist .empty{display:block;color:var(--mut);border:0}
 .night{display:flex;gap:10px;align-items:center;background:var(--jl);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600}
 .night svg{flex:none}
 .pill{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;margin:2px 0;white-space:nowrap}
@@ -136,7 +170,7 @@ footer a{color:inherit}
 </header>
 
 <nav aria-label="Mục"><div class="wrap" id="nav">
-  <a href="#dien-form">Điền thông tin</a><a href="#lich-trinh">Lịch trình</a><a href="#chi-phi">Chi phí</a><a href="#mang-gi">Mang gì</a><a href="#thong-tin">Thông tin</a>
+  <a href="#dien-form">Điền thông tin</a><a href="#lich-trinh">Lịch trình</a><a href="#chi-phi">Chi phí</a><a href="#thuc-chi">Thực chi</a><a href="#mang-gi">Mang gì</a><a href="#thong-tin">Thông tin</a>
 </div></nav>
 
 <main class="wrap">
@@ -297,6 +331,36 @@ footer a{color:inherit}
   </details>
 </section>
 
+<section id="thuc-chi">
+  <h2>Thực chi</h2>
+  <p class="lead">Ai trả khoản gì thì ghi vào đây. Trang tự chia đều cho những người được chọn và tính ai cần trả, ai được nhận lại.</p>
+  <p class="sync" id="sync"></p>
+
+  <div class="card"><div class="in">
+    <div class="xhead"><h3>Số dư từng người</h3><span class="note" id="xTotal" style="margin:0;white-space:nowrap"></span></div>
+    <div class="bal" id="bal"></div>
+    <p class="note">Số dư = đã trả − phần của mình. Số dương là được nhận lại, số âm là đang được người khác ứng và cần trả.</p>
+    <div id="settle"></div>
+  </div></div>
+
+  <div class="card"><div class="in">
+    <h3 style="margin-bottom:12px">Ghi khoản chi</h3>
+    <form id="xForm" class="xform" novalidate>
+      <label class="fld"><span>Nội dung</span><input id="xWhat" type="text" maxlength="120" placeholder="Ví dụ: Cà phê Mã Pí Lèng" autocomplete="off" required></label>
+      <label class="fld"><span>Số tiền (đ)</span><input id="xAmt" type="text" inputmode="decimal" placeholder="Ví dụ: 350000, 350k hoặc 1,2tr" autocomplete="off" required><small id="xAmtV" class="note"></small></label>
+      <div class="fld"><span>Ai trả</span><div class="chips" id="xBy" role="radiogroup" aria-label="Ai trả"></div></div>
+      <div class="fld"><span>Chia cho <button type="button" class="lnk" id="xAll">Chọn tất cả</button></span><div class="chips" id="xTo" aria-label="Chia cho"></div><small class="note" id="xEach"></small></div>
+      <p class="err" id="xErr" role="alert"></p>
+      <button class="cta" type="submit" id="xSubmit">Thêm khoản chi</button>
+    </form>
+  </div></div>
+
+  <div class="card"><div class="in">
+    <div class="xhead"><h3>Các khoản đã ghi</h3><button type="button" class="lnk" id="xReload">Tải lại</button></div>
+    <ul class="xlist" id="xList"></ul>
+  </div></div>
+</section>
+
 <section id="mang-gi">
   <h2>Mang gì</h2>
   <div class="card"><div class="in">
@@ -431,6 +495,135 @@ document.querySelectorAll('main section').forEach(s=>io.observe(s));
 /* photo credits */
 const cr=[["Sông Nho Quế","NKSTTSSHNVN","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg"],["Núi Mã Pí Lèng","Hoach Le Dinh","CC0","https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng_Pass,_Vietnam.jpg"],["Dốc Thẩm Mã","NKSTTSSHNVN","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tham_Ma_pass_-_Dong_Van.jpg"],["Đèo Mã Pí Lèng","Khánh Hmoong","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg"],["Thị trấn Mèo Vạc","Khoitran1957","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_tr%E1%BA%A5n_M%C3%A8o_V%E1%BA%A1c.jpg"],["Ruộng bậc thang","miketnorton","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ha_Giang_Loop,_Northern_Vietnam.jpg"]];
 $('cr').innerHTML='Ảnh từ Wikimedia Commons: '+cr.map(([n,a,l,u])=>`<a href="${u}">${n}</a> (${a}, ${l})`).join(' · ');
+}
+
+/* ===== Thực chi ===== */
+{
+const API='';            /* URL ứng dụng web Apps Script (…/exec). Để trống: chỉ lưu trên máy này. */
+const MEM=['Hiếu','Hiền','Tuệ Anh','Tú Anh','Thảo','Dương'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const LS='hg27-thucchi',ME='hg27-me';
+let items=[],busy=false,me='';
+try{me=localStorage.getItem(ME)||''}catch(e){}
+const remote=!!API&&/^https:\/\/script\.google\.com\//.test(API);
+
+function parseAmt(v){
+  v=String(v).toLowerCase().replace(/\s|đ|vnd/g,'');
+  if(!v)return NaN;
+  const m=v.match(/^([\d.,]+)(k|ng|nghìn|ngàn|tr|triệu|m)?$/);
+  if(!m)return NaN;
+  let num=m[1],u=m[2]||'';
+  if(u){num=num.replace(',', '.');if((num.match(/\./g)||[]).length>1)num=num.replace(/\./g,'');}
+  else num=num.replace(/[.,]/g,'');
+  let n=parseFloat(num);
+  if(u==='k'||u==='ng'||u==='nghìn'||u==='ngàn')n*=1e3;
+  if(u==='tr'||u==='triệu'||u==='m')n*=1e6;
+  return Math.round(n);
+}
+
+/* chia đều, phần lẻ dồn cho người đầu để tổng khớp */
+function shares(it){
+  const to=it.to.filter(n=>MEM.includes(n));if(!to.length)return {};
+  const base=Math.floor(it.amt/to.length),rem=it.amt-base*to.length,o={};
+  to.forEach((n,i)=>o[n]=base+(i<rem?1:0));return o;
+}
+function compute(){
+  const paid={},owe={};MEM.forEach(n=>{paid[n]=0;owe[n]=0});
+  let total=0;
+  for(const it of items){if(!MEM.includes(it.by))continue;total+=it.amt;paid[it.by]+=it.amt;const sh=shares(it);for(const n in sh)owe[n]+=sh[n];}
+  return {paid,owe,total};
+}
+/* gợi ý chuyển tiền ít lượt nhất (tham lam) */
+function settle(bal){
+  const cr=[],db=[];
+  for(const n of MEM){const b=bal[n];if(b>0)cr.push([n,b]);else if(b<0)db.push([n,-b]);}
+  cr.sort((a,b)=>b[1]-a[1]);db.sort((a,b)=>b[1]-a[1]);
+  const out=[];let i=0,j=0;
+  while(i<db.length&&j<cr.length){const x=Math.min(db[i][1],cr[j][1]);if(x>=1)out.push([db[i][0],cr[j][0],x]);db[i][1]-=x;cr[j][1]-=x;if(db[i][1]<1)i++;if(cr[j][1]<1)j++;}
+  return out;
+}
+
+function render(){
+  const {paid,owe,total}=compute();
+  $('xTotal').textContent=items.length?`Tổng ${vnd(total)} · ${items.length} khoản`:'';
+  const bal={};MEM.forEach(n=>bal[n]=paid[n]-owe[n]);
+  $('bal').innerHTML=MEM.map(n=>{const b=bal[n],cls=b>0.5?'pos':b<-0.5?'neg':'';return `<div><b>${esc(n)}</b><strong class="${cls}">${b>0.5?'+':''}${vnd(b)}</strong><small>Đã trả ${vnd(paid[n])}</small><small>Phần mình ${vnd(owe[n])}</small></div>`}).join('');
+  const st=settle(bal);
+  $('settle').innerHTML=st.length?`<h3 style="margin:16px 0 0;font-size:17px">Cách trả gọn nhất</h3><ul class="settle">${st.map(([a,b,x])=>`<li><span>${esc(a)} trả ${esc(b)}</span><span>${vnd(x)}</span></li>`).join('')}</ul>`:'';
+  const list=[...items].sort((a,b)=>b.t-a.t);
+  $('xList').innerHTML=list.length?list.map(it=>{
+    const to=it.to.length===MEM.length?'cả nhóm':it.to.join(', ');
+    const d=it.t?new Date(it.t):null;const when=d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:'';
+    return `<li><div><div>${esc(it.what)}</div><div class="meta">${esc(it.by)} trả · chia ${esc(to)}${it.to.length>1?` (${vnd(it.amt/it.to.length)}/người)`:''}${when?' · '+when:''}</div></div><div style="display:grid;justify-items:end"><span class="amt">${vnd(it.amt)}</span><button type="button" class="del" data-id="${esc(it.id)}">Xoá</button></div></li>`}).join(''):'<li class="empty">Chưa có khoản nào. Ghi khoản đầu tiên ở trên.</li>';
+}
+
+function syncMsg(t,local){const el=$('sync');el.textContent=t;el.classList.toggle('local',!!local)}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){}}
+function loadLocal(){try{items=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){items=[]}}
+
+async function call(body){
+  const r=await fetch(API,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  if(Array.isArray(j.items))items=j.items.map(x=>({id:String(x.id),t:Number(x.t)||0,what:String(x.what),amt:Number(x.amt)||0,by:String(x.by),to:Array.isArray(x.to)?x.to.map(String):[]}));
+  if(j.ok===false)throw new Error(j.error||'lỗi');
+}
+async function load(){
+  if(!remote){loadLocal();render();syncMsg('Chưa nối Google Sheet: khoản chi đang chỉ lưu trên máy này, người khác chưa thấy.',true);return}
+  syncMsg('Đang tải…');
+  const timer=setTimeout(()=>syncMsg('Mạng chậm, vẫn đang tải…'),10000);
+  try{await call();clearTimeout(timer);render();syncMsg('Đã đồng bộ với cả nhóm lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){clearTimeout(timer);syncMsg('Không tải được dữ liệu nhóm. Kiểm tra mạng rồi bấm Tải lại.',true)}
+}
+
+/* form */
+let by=me&&MEM.includes(me)?me:'',to=new Set(MEM);
+function chips(){
+  $('xBy').innerHTML=MEM.map(n=>`<button type="button" role="radio" aria-checked="${n===by}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+  $('xTo').innerHTML=MEM.map(n=>`<button type="button" aria-pressed="${to.has(n)}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+  $('xAll').textContent=to.size===MEM.length?'Bỏ chọn tất cả':'Chọn tất cả';
+  hint();
+}
+function hint(){
+  const a=parseAmt($('xAmt').value);
+  $('xAmtV').textContent=a>0?'= '+vnd(a):'';
+  $('xEach').textContent=a>0&&to.size?`Mỗi người ${vnd(a/to.size)} · ${to.size} người`:(to.size?`${to.size} người`:'Chọn ít nhất 1 người');
+}
+$('xBy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;by=b.dataset.n;try{localStorage.setItem(ME,by)}catch(x){}chips()});
+$('xTo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;to.has(n)?to.delete(n):to.add(n);chips()});
+$('xAll').addEventListener('click',()=>{to=to.size===MEM.length?new Set():new Set(MEM);chips()});
+$('xAmt').addEventListener('input',hint);
+$('xReload').addEventListener('click',load);
+
+$('xForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const what=$('xWhat').value.trim(),amt=parseAmt($('xAmt').value),err=$('xErr');
+  err.textContent=!what?'Nhập nội dung khoản chi.':!(amt>0)?'Số tiền chưa đúng. Ví dụ: 350000, 350k, 1,2tr.':amt>1e9?'Số tiền quá lớn.':!by?'Chọn ai trả.':!to.size?'Chọn ít nhất 1 người để chia.':'';
+  if(err.textContent)return;
+  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),what,amt,by,to:MEM.filter(n=>to.has(n))};
+  busy=true;$('xSubmit').disabled=true;$('xSubmit').textContent='Đang lưu…';
+  try{
+    if(remote){await call({op:'add',...it});syncMsg('Đã lưu, cả nhóm sẽ thấy khoản này.')}
+    else{items.push(it);saveLocal()}
+    $('xWhat').value='';$('xAmt').value='';to=new Set(MEM);chips();render();
+  }catch(x){err.textContent='Chưa lưu được, kiểm tra mạng rồi thử lại.'}
+  busy=false;$('xSubmit').disabled=false;$('xSubmit').textContent='Thêm khoản chi';
+});
+
+/* xoá: bấm 2 lần để chắc */
+$('xList').addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b||busy)return;
+  if(!b.classList.contains('arm')){document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent='Xoá'});b.classList.add('arm');b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Xoá'}},4000);return}
+  const id=b.dataset.id;busy=true;b.textContent='Đang xoá…';
+  try{if(remote)await call({op:'del',id});else{items=items.filter(x=>x.id!==id);saveLocal()}render()}
+  catch(x){b.textContent='Lỗi, thử lại';b.classList.remove('arm')}
+  busy=false;
+});
+document.addEventListener('visibilitychange',()=>{if(remote&&document.visibilityState==='visible'&&!busy)load()});
+
+chips();render();load();
 }
 </script>
 </body>
