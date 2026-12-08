@@ -72,11 +72,13 @@ section{padding:36px 0 8px}
 .sync{font-size:13px;color:var(--mut);margin:-8px 0 14px}
 .sync.local{color:var(--warnI);background:var(--warn);border-radius:8px;padding:8px 10px;margin-top:0}
 .xhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px}
-.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
-.bal div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.bal b{display:block;font-size:16px}
-.bal strong{display:block;font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bal small{display:block;font-size:13px;color:var(--mut);white-space:nowrap}
+.bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.bal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bal>div{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px}
+.bal b{font-size:16px}
+.bal strong{font-size:clamp(18px,5vw,22px);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.bal .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:13px;color:var(--mut)}
+.bal .row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
 .pos{color:var(--okI)}
 .neg{color:var(--askI)}
 .settle{list-style:none;margin:8px 0 0;padding:0}
@@ -557,7 +559,7 @@ function render(){
   const {paid,owe,total}=compute();
   $('xTotal').textContent=`Tổng ${vnd(total)}`;
   const bal={};MEM.forEach(n=>bal[n]=paid[n]-owe[n]);
-  $('bal').innerHTML=MEM.map(n=>{const b=bal[n],cls=b>0.5?'pos':b<-0.5?'neg':'';return `<div><b>${esc(n)}</b><strong class="${cls}">${b>0.5?'+':''}${vnd(b)}</strong><small>Đã trả ${vnd(paid[n])}</small><small>Phần mình ${vnd(owe[n])}</small></div>`}).join('');
+  $('bal').innerHTML=MEM.map(n=>{const b=bal[n],cls=b>0.5?'pos':b<-0.5?'neg':'';return `<div><b>${esc(n)}</b><strong class="${cls}">${b>0.5?'+':''}${vnd(b)}</strong><div class="row"><span>Đã trả</span><span>${vnd(paid[n])}</span></div><div class="row"><span>Phần</span><span>${vnd(owe[n])}</span></div></div>`}).join('');
   const st=settle(bal);
   $('settle').innerHTML=st.length?`<h3 style="margin:16px 0 0;font-size:17px">Cách trả gọn nhất</h3><ul class="settle">${st.map(([a,b,x])=>`<li><span>${esc(a)} trả ${esc(b)}</span><span>${vnd(x)}</span></li>`).join('')}</ul>`:'';
   const list=[...items].sort((a,b)=>b.t-a.t);
